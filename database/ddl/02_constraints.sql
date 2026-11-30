@@ -1,0 +1,4 @@
+-- Name: Nkurunziza Aimable
+-- Student ID: 29692
+-- Group: Group I
+-- Note: Constraints (PK, FK, CHECK, UNIQUE) were created directly inside 01_create_tables.sql.
