@@ -2,50 +2,52 @@
 
 **Student:** Nkurunziza Aimable
 **Student ID:** 29692
-**Course:** INSY 8311 - Database Development with PL/SQL
-**Instructor:** Eric Maniraguha
+**Group:** Group I
+**PDB Name:** grpi_29692_nkurunziza_fwms_db
 
-## Problem Statement
-Currently, Kwizera Decor manages all custom furniture orders, material purchases, and worker assignments from memory. This manual process leads to materials being bought twice, customer orders being delayed, and a lack of proper tracking for showroom inventory and finances. As the business grows, this memory-based system is causing financial losses and damaging customer trust.
-
-## Objectives
-To design and implement a working Oracle database with PL/SQL that will:
-1. Track custom furniture orders from initial request to final delivery.
-2. Manage showroom inventory and material procurement to prevent duplicate purchases.
-3. Replace the "memory-based" tracking system with reliable, data-driven records.
+## Problem and Objectives
+Kwizera Decor manages custom furniture orders from memory, leading to duplicate material purchases, delays, and lost records. 
+**Main Objective:** Design and implement an Oracle database with PL/SQL to manage operations.
+**Specific Objectives:** Track orders, manage inventory, and replace memory-based tracking with data-driven records.
 
 ## Data Source
-Primary data collected from real-world business records of Kwizera Decor. 
-Website: [https://www.kwizerdecor.com/](https://www.kwizerdecor.com/)
+- **Source:** Primary data collected from real-world business records of Kwizera Decor (anonymized).
+- **Size:** 500+ records.
+- **Link:** [Dataset Card](./data/dataset_card.md)
+
+## Business Process
+- **Modeling Tool:** draw.io (diagrams.net)
+- **Published Diagram:** [Click here to view the interactive BPMN Diagram](PASTE_YOUR_DRAW_IO_LINK_HERE)
+
+## Database Design
+- **ERD:** [Click here to view the ERD](./docs/design/erd.pdf)
+- **Data Dictionary:** [Click here to view the Data Dictionary](./docs/design/data_dictionary.md)
+
+## How to Run
+1. Connect to the PDB: `sqlplus nkurunziza_admin/nkurunziza@localhost:1521/grpi_29692_nkurunziza_fwms_db`
+2. Run `database/setup/01_create_pdb.sql` to `05_verify.sql` to set up the PDB and tablespaces.
+3. Run `database/ddl/01_create_tables.sql` to `04_views.sql` to build the schema.
+4. Run `plsql/procedures/01_procedures.sql` to load the PL/SQL logic.
+5. Run `plsql/triggers/08_triggers.sql` to enable the security triggers.
+6. Use `tests/test_scripts.sql` to verify everything works.
+
+## PL/SQL, Triggers and Security
+- **PL/SQL:** Contains 3 procedures, 3 functions, 1 package, explicit cursors, and window functions.
+- **Triggers:** A compound trigger (`trg_protect_orders`) enforces the rule that employees cannot modify data on weekdays or holidays. 
+- **Auditing:** An `audit_log` table records every allowed and denied attempt using an autonomous transaction.
+- **Security:** Access control is enforced via roles, and SQL injection is prevented using bind variables.
 
 ## Innovation
-**Option:** Interactive User Interface
-**Tool:** Oracle APEX
-I will build a web-based dashboard connected directly to the Oracle database. This will allow the showroom attendant to check stock instantly and the boss to view a live dashboard of active orders, production stages, and pending balances, moving the business from memory-based tracking to real-time digital management.
+- **Tool:** Oracle APEX (Interactive User Interface)
+- **Description:** A web-based dashboard connected directly to the PDB. It allows the showroom attendant to check stock and view live orders.
+- **Link:** [Click here to view the Innovation Documentation](./innovation/README.md)
 
-## Planned Tables
-- Customers
-- Orders (Custom & Showroom)
-- Designs
-- Materials & Inventory
-- Workers (Carpenters/Installers)
-- Payments
-- Deliveries
-
-## Planned PL/SQL Features
-- **Procedures:** To calculate total material costs and process customer deposits.
-- **Functions:** To calculate the remaining balance for a customer order.
-- **Triggers:** To automatically update inventory levels when materials are used, and an audit log to track order status changes.
-- **Packages:** A package to group all order management and inventory functions together.
-
-## Phase I – Business Process Modeling
-- **Selected Business Process:** Custom Furniture Order Fulfillment
-- **Modeling Tool Used:** draw.io (diagrams.net)
-- **Published Diagram Link:** [Click here to view the interactive BPMN [Diagram]()](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=FWMS_Phase1_Diagram.drawio&dark=auto#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1NL4AE8yduhPjADR7pBrkKO7Vv9YzBC9U%26export%3Ddownload#%7B%22pageId%22%3A%22wss21I-tk3a3jg7dK66v%22%7D)
-- **Supporting Explanation:** [Click here to view the PDF](./docs/business_process/business_process_explanation.pdf)
+## Data Pipeline, Challenges, and Future Work
+- **Data Pipeline:** [Click here to view the Data Pipeline Diagram](./docs/pipeline/data_pipeline.png)
+- **Challenges:** The most difficult part was fixing the TNS Listener on Windows and ensuring the compound triggers logged denied attempts using `PRAGMA AUTONOMOUS_TRANSACTION`.
+- **Future Work:** Integrating SMS notifications to alert customers when their furniture is ready for delivery.
 
 ## References
-1. Kwizera Decor. (2026). *Interior Design & Home Decoration in Rwanda*. Retrieved from https://www.kwizerdecor.com/
-2. Oracle. (2024). *Oracle Database PL/SQL Language Reference*. 
-3. Laudon, K. C., & Laudon, J. P. (2020). *Management Information Systems: Managing the Digital Firm* (16th ed.). Pearson.
-4. Elmasri, R., & Navathe, S. B. (2015). *Fundamentals of Database Systems* (7th ed.). Pearson.
+1. Kwizera Decor. (2026). *Interior Design & Home Decoration in Rwanda*.
+2. Oracle. (2024). *Oracle Database PL/SQL Language Reference*.
+3. Laudon, K. C., & Laudon, J. P. (2020). *Management Information Systems*.
