@@ -17,7 +17,7 @@ Kwizera Decor manages custom furniture orders from memory, leading to duplicate 
 
 ## Business Process
 - **Modeling Tool:** draw.io (diagrams.net)
-- **Published Diagram:** [Click here to view the interactive BPMN Diagram](PASTE_YOUR_DRAW_IO_LINK_HERE)
+- **Published Diagram:** [Click here to view the interactive BPMN Diagram](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=FWMS_Phase1_Diagram.drawio&dark=auto#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1NL4AE8yduhPjADR7pBrkKO7Vv9YzBC9U%26export%3Ddownload)
 
 ## Database Design
 - **ERD:** [Click here to view the ERD](./docs/design/erd.pdf)
