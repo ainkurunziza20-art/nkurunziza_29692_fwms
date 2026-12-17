@@ -1,0 +1,6 @@
+-- Name: Nkurunziza Aimable
+-- Student ID: 29692
+-- Group: Group I
+-- Project: FWMS
+-- DML Staging Load
+-- Note: The 500+ rows from data/raw/kwizeradecor_orders.csv were loaded into staging using SQL*Plus / SQL Developer import.
