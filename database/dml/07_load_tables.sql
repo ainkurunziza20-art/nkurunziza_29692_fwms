@@ -1,0 +1,6 @@
+-- Name: Nkurunziza Aimable
+-- Student ID: 29692
+-- Group: Group I
+-- Project: FWMS
+-- Load Tables
+-- Note: Data was loaded into CUSTOMERS, WORKERS, MATERIALS, ORDERS, and ORDER_MATERIALS using SQL Developer Import / direct INSERTs.
