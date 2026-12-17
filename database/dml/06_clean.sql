@@ -1,0 +1,6 @@
+-- Name: Nkurunziza Aimable
+-- Student ID: 29692
+-- Group: Group I
+-- Project: FWMS
+-- Data Cleaning
+-- Note: Raw data cleaned using Excel formulas (TRIM, unique phone numbers, varied prices) before loading into Oracle.
