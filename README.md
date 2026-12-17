@@ -41,11 +41,20 @@ Kwizera Decor manages custom furniture orders from memory, leading to duplicate 
 - **Tool:** Oracle APEX (Interactive User Interface)
 - **Description:** A web-based dashboard connected directly to the PDB. It allows the showroom attendant to check stock and view live orders.
 - **Link:** [Click here to view the Innovation Documentation](./innovation/README.md)
-
 ## Data Pipeline, Challenges, and Future Work
-- **Data Pipeline:** [Click here to view the Data Pipeline Diagram](./docs/pipeline/data_pipeline.png)
-- **Challenges:** The most difficult part was fixing the TNS Listener on Windows and ensuring the compound triggers logged denied attempts using `PRAGMA AUTONOMOUS_TRANSACTION`.
-- **Future Work:** Integrating SMS notifications to alert customers when their furniture is ready for delivery.
+
+### Data Pipeline
+[Click here to view the Data Pipeline Diagram](./docs/pipeline/data_pipeline.png)
+
+### Challenges Faced
+1. **Fixing the Oracle TNS Listener on Windows:** The listener would not start because it was trying to resolve the machine name instead of the localhost. I fixed it by editing `listener.ora` to use `127.0.0.1`.
+2. **Auditing with Rollbacks:** When the trigger denied an insert, the entire transaction rolled back, including the audit log. I solved this using `PRAGMA AUTONOMOUS_TRANSACTION` so the log commit is independent.
+3. **Data Realism:** Ensuring the 500+ rows looked like real business data (varied phone numbers, districts, and prices) required careful cleaning and generation in Excel.
+
+### Future Work
+1. **SMS Notifications:** Integrate an SMS gateway to automatically alert customers when their furniture is ready for delivery.
+2. **Web Interface:** Migrate from the Python desktop dashboard to a full web app (APEX or Flask) accessible from any device.
+3. **Inventory Forecasting:** Add analytics to predict when materials will run out based on order trends.
 
 ## References
 1. Kwizera Decor. (2026). *Interior Design & Home Decoration in Rwanda*.
